@@ -1,0 +1,25 @@
+.metrics-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+}
+
+.metric-card {
+    background-color: #ecf0f1;
+    border-radius: 8px;
+    padding: 1rem;
+    text-align: center;
+    border: 1px solid #bdc3c7;
+}
+
+.metric-card h4 {
+    margin: 0 0 0.5rem 0;
+    color: #2c3e50;
+}
+
+.metric-card p {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #3498db;
+}
