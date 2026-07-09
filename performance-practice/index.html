@@ -1,65 +1,57 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Performance Measurement Practice</title>
-  </head>
-  <body>
+</head>
+<body>
     <h1>Performance Measurement Practice</h1>
     <p>Open the developer console to see the results.</p>
+
     <script>
-      // --- Data and Function to be Measured ---
+        // --- Data and Function to be Measured ---
 
-      // A large array of data objects to simulate a real-world dataset.
-      const data = [];
-      for (let i = 0; i < 50000; i++) {
-        data.push({ id: i, value: `value_${i}`, category: i % 100 });
-      }
-
-      /**
-       * An intentionally inefficient function that finds all items matching a category
-       * and then searches for a specific value within that category.
-       * @param {Array<Object>} dataSet - The array of data to search through.
-       * @param {number} targetCategory - The category to filter by.
-       * @param {string} targetValue - The specific value to find.
-       * @returns {Object|null} The found item or null.
-       */
-      function findItemInefficiently(dataSet, targetCategory, targetValue) {
-        // First, filter by category
-        const itemsInCategory = dataSet.filter(
-          (item) => item.category === targetCategory
-        );
-
-        // Then, find the specific item in the filtered results
-        for (let i = 0; i < itemsInCategory.length; i++) {
-          if (itemsInCategory[i].value === targetValue) {
-            return itemsInCategory[i]; // Found it!
-          }
+        // A large array of data objects to simulate a real-world dataset.
+        const data = [];
+        for (let i = 0; i < 50000; i++) {
+            data.push({ id: i, value: `value_${i}`, category: i % 100 });
         }
 
-        return null; // Not found
-      }
+        /**
+         * An intentionally inefficient function that finds all items matching a category
+         * and then searches for a specific value within that category.
+         * @param {Array<Object>} dataSet - The array of data to search through.
+         * @param {number} targetCategory - The category to filter by.
+         * @param {string} targetValue - The specific value to find.
+         * @returns {Object|null} The found item or null.
+         */
+        function findItemInefficiently(dataSet, targetCategory, targetValue) {
+            // First, filter by category
+            const itemsInCategory = dataSet.filter(item => item.category === targetCategory);
 
-      // --- Call the function ---
+            // Then, find the specific item in the filtered results
+            for (let i = 0; i < itemsInCategory.length; i++) {
+                if (itemsInCategory[i].value === targetValue) {
+                    return itemsInCategory[i]; // Found it!
+                }
+            }
 
-      
-      // Capture high-resolution timestamp before execution
-      const startTime = performance.now();
+            return null; // Not found
+        }
 
-      // We are calling the function, but we don't know how long it takes.
-      const foundItem = findItemInefficiently(data, 50, "value_49950");
-      console.log("Found Item:", foundItem);
+        // --- Call the function and measure its performance ---
+        
+        const startTime = performance.now();
+        
+        const foundItem = findItemInefficiently(data, 50, 'value_40050');
+        
+        const endTime = performance.now();
+        const duration = endTime - startTime;
 
-      // Capture timestamp after execution completes
-      const endTime = performance.now();
+        console.log('Found Item:', foundItem);
+        console.log(`The findItemInefficiently function took ${duration.toFixed(2)} ms to execute.`);
 
-      // Calculate execution time in milliseconds
-      const duration = endTime - startTime;
-
-      // Display results with proper formatting
-      console.log(`The findItemInefficiently function took ${duration.toFixed(2)} ms to execute.`);
-      console.log(`Performance measurement complete at ${new Date().toLocaleTimeString()}`);
     </script>
-  </body>
+</body>
 </html>
