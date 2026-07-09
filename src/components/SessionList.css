@@ -1,0 +1,49 @@
+.session-list {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  
+  .session-list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid #3498db;
+  }
+  
+  .session-list-header h2 {
+    margin: 0;
+    color: #2c3e50;
+  }
+  
+  .session-count {
+    background-color: #3498db;
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-weight: bold;
+  }
+  
+  .session-cards {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .session-list-empty {
+    text-align: center;
+    padding: 3rem;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    border: 2px dashed #dee2e6;
+  }
+  
+  .session-list-empty h3 {
+    color: #6c757d;
+    margin-bottom: 1rem;
+  }
+  
+  .session-list-empty p {
+    color: #8d9499;
+    margin: 0;
+  }

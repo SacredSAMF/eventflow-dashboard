@@ -1,0 +1,79 @@
+.session-card {
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    transition: box-shadow 0.2s ease;
+  }
+  
+  .session-card:hover {
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+  }
+  
+  .session-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid #f0f0f0;
+    padding-bottom: 0.75rem;
+  }
+  
+  .session-title {
+    margin: 0;
+    color: #2c3e50;
+    font-size: 1.25rem;
+  }
+  
+  .session-time {
+    background-color: #3498db;
+    color: white;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.875rem;
+    white-space: nowrap;
+  }
+  
+  .session-details {
+    margin-bottom: 1rem;
+  }
+  
+  .session-speaker {
+    margin: 0 0 0.5rem 0;
+    color: #34495e;
+  }
+  
+  .session-description {
+    margin: 0;
+    color: #7f8c8d;
+    line-height: 1.4;
+  }
+  
+  .session-attendance {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: #f8f9fa;
+    padding: 0.75rem;
+    border-radius: 4px;
+  }
+  
+  .attendance-label {
+    font-weight: bold;
+    color: #2c3e50;
+  }
+  
+  .attendance-input {
+    width: 80px;
+    padding: 0.25rem 0.5rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    text-align: center;
+  }
+  
+  .attendance-unit {
+    color: #7f8c8d;
+    font-style: italic;
+  }
