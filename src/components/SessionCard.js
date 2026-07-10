@@ -31,7 +31,7 @@ const SessionCard = ({ session, onUpdateAttendance }) => {
           id={`attendance-${session.id}`}
           type="number"
           min="0"
-          value={session.attendees.length}
+          value={session.attendees?.length || 0}
           onChange={handleAttendanceChange}
           className="attendance-input"
         />

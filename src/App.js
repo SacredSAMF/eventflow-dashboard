@@ -1,11 +1,13 @@
 import { useState, useEffect } from 'react'; // Import useEffect
 import './App.css';
-import mockData from './mockData';
+import {eventData, timeSlots, rooms, speakers} from './mockData';
 import SessionList from './components/SessionList';
 import Dashboard from './components/Dashboard';
 
 function App() {
-  const [sessions, setSessions] = useState(mockData);
+  console.log('%cApp Component Rendered', 'color: green; font-weight: bold;');
+
+  const [sessions, setSessions] = useState(eventData.sessions);
   const [view, setView] = useState('list');
   const [filters, setFilters] = useState({
     searchTerm: '',
@@ -21,6 +23,22 @@ function App() {
     }));
   };
 
+  console.log('Filtering sessions...');
+
+  // Start timing
+  const filterStartTime = performance.now();
+
+  /**
+   * PERFORMANCE AUDIT FINDING:
+   * This filtering logic is re-calculated on every single render of the App component.
+   * This is inefficient because it runs even when the `sessions` or `filters` state
+   * have not changed, for example, when only the `view` state changes.
+   *
+   * GOAL FOR NEXT LAB:
+   * Refactor this to use a memoization hook (useMemo) so it only re-calculates
+   * when `sessions` or `filters` actually change.
+   */
+
   const filteredSessions = sessions.filter(session => {
     const searchTermMatch = session.title
       .toLowerCase()
@@ -30,6 +48,11 @@ function App() {
 
     return searchTermMatch && speakerMatch;
   });
+
+  // End timing and calculate duration
+  const filterEndTime = performance.now();
+  const filterDuration = filterEndTime - filterStartTime;
+  console.log(`-> Session filtering took: ${filterDuration.toFixed(2)} ms`);
 
   // Announce changes for screen readers
   useEffect(() => {
