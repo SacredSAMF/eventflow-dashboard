@@ -1,4 +1,5 @@
 import React from 'react';
+import { useEffect } from 'react'; // Import useEffect
 import MetricsDisplay from './MetricsDisplay';
 import AttendanceChart from './AttendanceChart';
 import './Dashboard.css';
@@ -22,6 +23,21 @@ const Dashboard = ({ sessions }) => {
   const analyticsEndTime = performance.now();
   const analyticsDuration = analyticsEndTime - analyticsStartTime;
   console.log(`-> Dashboard analytics calculation took: ${analyticsDuration.toFixed(2)} ms`);
+
+  useEffect(() => {
+    console.log('Dashboard component has mounted');
+    
+    // Store the interval ID so we can clear it later
+    const intervalId = setInterval(() => {
+        console.log('Dashboard is active...');
+    }, 3000);
+    
+    // Return a cleanup function that React will call on unmount
+    return () => {
+        console.log('Cleaning up the dashboard interval.');
+        clearInterval(intervalId);
+    };
+  }, []); // Empty array means this effect only runs once on mount
 
   return (
     <div className="dashboard">

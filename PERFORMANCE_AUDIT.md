@@ -50,3 +50,12 @@ Total unnecessary computation per keystroke: ~1.23ms (current) → ~123ms (at sc
 - Module 3, Lesson 2: Implement memory optimization strategies
 - Module 3, Lesson 3: Apply useMemo and useCallback hooks
 - Module 3, Lesson 4: Refactor for production performance
+
+## Memory Optimization Results
+
+### Dashboard Timer Memory Leak - FIXED
+- **Issue:** setInterval in useEffect without cleanup
+- **Symptom:** Timer continued after component unmount
+- **Solution:** Added cleanup function to clear interval
+- **Result:** Memory stable, no timer accumulation
+- **Verified:** Browser Memory profiler shows no leaks
