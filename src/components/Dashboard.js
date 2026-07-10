@@ -1,5 +1,5 @@
 import React from 'react';
-import { useEffect } from 'react'; // Import useEffect
+import { useEffect, useMemo } from 'react'; // Import useEffect
 import MetricsDisplay from './MetricsDisplay';
 import AttendanceChart from './AttendanceChart';
 import './Dashboard.css';
@@ -39,19 +39,29 @@ const Dashboard = ({ sessions }) => {
     };
   }, []); // Empty array means this effect only runs once on mount
 
+  const analytics = useMemo(() => {
+    const totalAttendance = sessions.reduce((sum, session) => sum + (session.attendees?.length || 0), 0);
+    const averageAttendance = sessions.length > 0 ? totalAttendance / sessions.length : 0;
+    const chartData = sessions.map(session => ({
+      name: session.title.length > 15 ? session.title.substring(0, 15) + '...' : session.title,
+      attendance: session.attendees?.length || 0,
+    }));
+    return { totalAttendance, averageAttendance, chartData };
+  }, [sessions]); // Correct dependency
+
   return (
     <div className="dashboard">
-      <h2 className="dashboard-title">Analytics Dashboard</h2>
-      <MetricsDisplay
-        totalSessions={sessions.length}
-        totalAttendance={totalAttendance}
-        averageAttendance={averageAttendance}
-      />
-      <div className="chart-container">
-        <h3>Session Popularity</h3>
-        <AttendanceChart data={chartData} />
-      </div>
+    <h2 className="dashboard-title">Analytics Dashboard</h2>
+    <MetricsDisplay
+      totalSessions={sessions.length}
+      totalAttendance={analytics.totalAttendance}
+      averageAttendance={analytics.averageAttendance}
+    />
+    <div className="chart-container">
+      <h3>Session Popularity</h3>
+      <AttendanceChart data={analytics.chartData} />
     </div>
+  </div>
   );
 };
 

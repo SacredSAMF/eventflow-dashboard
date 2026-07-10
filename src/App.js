@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'; // Import useEffect
+import { useState, useEffect, useMemo } from 'react'; // Import useEffect
 import './App.css';
 import {eventData, timeSlots, rooms, speakers} from './mockData';
 import SessionList from './components/SessionList';
@@ -39,15 +39,24 @@ function App() {
    * when `sessions` or `filters` actually change.
    */
 
-  const filteredSessions = sessions.filter(session => {
-    const searchTermMatch = session.title
-      .toLowerCase()
-      .includes(filters.searchTerm.toLowerCase());
+  const filteredSessions = useMemo(() => {
+    console.log('Filtering sessions...');
+    const filterStartTime = performance.now();
     
-    const speakerMatch = filters.speaker === 'all' || session.speaker === filters.speaker;
-
-    return searchTermMatch && speakerMatch;
-  });
+    const result = sessions.filter(session => {
+        const searchTermMatch = session.title
+        .toLowerCase()
+        .includes(filters.searchTerm.toLowerCase());
+        const speakerMatch = filters.speaker === 'all' || 
+                            session.speaker === filters.speaker;
+        return searchTermMatch && speakerMatch;
+    });
+    
+    const filterEndTime = performance.now();
+    console.log(`-> Session filtering took: ${(filterEndTime - filterStartTime).toFixed(2)} ms`);
+    
+    return result;
+  }, [sessions, filters]); // Dependencies: only recalculate when these change
 
   // End timing and calculate duration
   const filterEndTime = performance.now();
